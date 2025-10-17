@@ -67,13 +67,11 @@ numeric_transformer = Pipeline(steps=[
     ("scaler", StandardScaler())
 ])
 
-# Обработчик категориальных признаков: заполнение модой + One-Hot
 categorical_transformer = Pipeline(steps=[
     ("imputer", SimpleImputer(strategy="constant", fill_value="missing")),
     ("onehot", OneHotEncoder(handle_unknown="ignore", drop="first", sparse_output=False))
 ])
 
-# Объединяем
 preprocessor = ColumnTransformer(
     transformers=[
         ("num", numeric_transformer, numeric_features),
@@ -96,9 +94,7 @@ results = {}
 for name, model in models.items():
     print(f"\nОбучение модели: {name}...")
     if name == "KNN":
-        # Для KNN нужна нормализация → используем preprocessor
         pipe = Pipeline(steps=[("preprocessor", preprocessor), ("classifier", model)])
-        # Подбор k
         param_grid = {"classifier__n_neighbors": range(3, 21, 2)}
         grid = GridSearchCV(pipe, param_grid, cv=3, scoring="f1", n_jobs=-1)
         grid.fit(X_train, y_train)
@@ -118,7 +114,6 @@ for name, model in models.items():
     print("  Classification Report:")
     print(classification_report(y_test, y_pred))
 
-    # Матрица рассогласования
     ConfusionMatrixDisplay.from_predictions(y_test, y_pred)
     plt.title(f"Матрица рассогласования: {name}")
     plt.savefig(f"confusion_matrix_{name}.png", dpi=150, bbox_inches="tight")
@@ -148,3 +143,4 @@ print("РЕЗУЛЬТАТЫ:")
 print("="*50)
 for name, res in results.items():
     print(f"{name:20} | Acc: {res['accuracy']:.4f} | F1: {res['f1']:.4f}")
+
