@@ -1,16 +1,3 @@
-"""
-Профессиональная реализация задачи бинарной классификации:
-Прогноз отмены бронирования отеля (is_canceled).
-
-Используются:
-- Pipeline и ColumnTransformer для надёжной обработки признаков
-- SimpleImputer для обработки пропусков
-- OneHotEncoder для категориальных переменных
-- StandardScaler для нормализации
-- Сравнение KNN, LogisticRegression, RandomForest
-- SMOTE для борьбы с дисбалансом
-"""
-
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -168,3 +155,4 @@ print("- KNN чувствителен к масштабу и дисбаланс�
 print("- Логистическая регрессия — быстрая и интерпретируемая базовая модель.")
 
 print("- Все графики сохранены в рабочую директорию.")
+
