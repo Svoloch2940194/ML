@@ -1,15 +1,7 @@
 import numpy as np
 import control as ct
-import importlib.metadata
 import warnings
 
-
-def get_control_version():
-    """Получает версию библиотеки control."""
-    try:
-        return importlib.metadata.version("control")
-    except importlib.metadata.PackageNotFoundError:
-        return "0.0.0"
 
 
 def compute_hinf_norm_manual(A, B, C, omega):
@@ -142,8 +134,6 @@ if __name__ == "__main__":
     B = np.array([[0.0],
                   [1.0]])
     C = np.array([[1.0, 0.0]])
-
-    print(f"Версия библиотеки control: {get_control_version()}")
     try:
         robust_stability_radius(A, B, C)
     except Exception as e:
